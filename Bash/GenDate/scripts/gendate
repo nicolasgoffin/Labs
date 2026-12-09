@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# gendate — affiche la date du jour au format « Saturday 5th December 2026 ».
+# Usage : gendate
+
+set -euo pipefail
+
+# Forcer la locale C pour obtenir les noms de jours et de mois en anglais,
+# quelle que soit la langue du système.
+export LC_ALL=C
+
+# Un seul appel à date (évite un résultat incohérent si on passe minuit
+# entre deux appels). %A = jour, %-d = jour du mois sans zéro initial,
+# %B = mois, %Y = année.
+read -r weekday day month year < <(date '+%A %-d %B %Y')
+
+# Choix du suffixe ordinal anglais :
+#   11, 12, 13           -> th (exceptions)
+#   se termine par 1     -> st  (1st, 21st, 31st)
+#   se termine par 2     -> nd  (2nd, 22nd)
+#   se termine par 3     -> rd  (3rd, 23rd)
+#   tout le reste        -> th
+case $day in
+    11|12|13) suffix=th ;;
+    *1)       suffix=st ;;
+    *2)       suffix=nd ;;
+    *3)       suffix=rd ;;
+    *)        suffix=th ;;
+esac
+
+echo "${weekday} ${day}${suffix} ${month} ${year}"

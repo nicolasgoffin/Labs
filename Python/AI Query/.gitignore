@@ -1,0 +1,16 @@
+# Secrets — la clé API Fireworks vit ici
+.env
+__pycache__/
+# Profils (clés API de plusieurs fournisseurs)
+profiles.json
+profiles.json.tmp
+# Profils au format YAML (remplace profiles.json)
+profiles.yaml
+profiles.yaml.tmp
+# Instructions Claude Code — restent locales
+CLAUDE.md
+# Environnements virtuels Python
+venv/
+.venv/
+env/
+.env/

@@ -1,0 +1,14 @@
+# Instructions Claude Code (à n'importe quel niveau du dépôt)
+CLAUDE.md
+
+# Dossiers de documentation (à n'importe quel niveau)
+docs/
+
+# Environnements virtuels Python
+venv/
+.venv/
+env/
+.env/
+ENV/
+virtualenv/
+pyvenv.cfg
